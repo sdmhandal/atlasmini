@@ -6,8 +6,11 @@ Aplikasi web portofolio full-stack untuk monitoring armada logistik *real-time*,
 
 | Dashboard Armada | AI Cek Resi | AI Rekap Sopir |
 | :---: | :---: | :---: |
-| ![Dashboard](screenshots/dashboard.png) | ![Resi](screenshots/cek-resi.png) | ![Ritase](screenshots/ritase.png) |
+| ![Dashboard](Screenshot/Chatbot-1.png) | ![Resi](Screenshot/Cek%20resi%20Public.png) | ![Ritase](Screenshot/Chatbot-2.png) |
 | Peta live + list armada | AI jawab status ATL-2026001: Tiba | AI jawab Budi 2 rit, Rizky 1 rit |
+
+### Absensi Sopir Valid (Radius)
+![Absensi](Screenshot/Absensi%20Valid.png)
 
 ## Arsitektur Layanan
 
