@@ -1,0 +1,48 @@
+services:
+  laravel-api:
+    build:
+      context: .
+      dockerfile: docker/laravel.Dockerfile
+    container_name: atlasmini-laravel
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - /var/www/html/vendor
+    command: >
+      sh -c "mkdir -p database storage/framework/{cache,sessions,views} storage/logs &&
+      touch database/database.sqlite &&
+      php artisan migrate --force &&
+      php artisan db:seed --force &&
+      php artisan serve --host=0.0.0.0 --port=8000"
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/html/database/database.sqlite
+
+  ai-service:
+    build:
+      context: ./ai-service-fastapi
+    container_name: atlasmini-fastapi
+    ports:
+      - "8001:8001"
+    environment:
+      LARAVEL_API_BASE: http://laravel-api:8000/api/v1
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: gemini-2.5-flash
+    depends_on:
+      - laravel-api
+
+  frontend-web:
+    build:
+      context: ./frontend-nextjs
+    container_name: atlasmini-nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api/v1
+      NEXT_PUBLIC_AI_API_URL: http://localhost:8001
+    depends_on:
+      - laravel-api
+      - ai-service

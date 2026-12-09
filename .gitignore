@@ -1,0 +1,80 @@
+﻿# ==========================================
+# OS & Editor
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# ==========================================
+# Backend Laravel
+# ==========================================
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*.log
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitignore
+/database/*.sqlite
+/database/*.sqlite-journal
+/database/*.sqlite-wal
+/database/*.sqlite-shm
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==========================================
+# Frontend Next.js (frontend-nextjs/)
+# ==========================================
+frontend-nextjs/node_modules/
+frontend-nextjs/.next/
+frontend-nextjs/out/
+frontend-nextjs/build/
+frontend-nextjs/next-env.d.ts
+frontend-nextjs/.env*.local
+frontend-nextjs/*.tsbuildinfo
+frontend-nextjs/npm-debug.log*
+frontend-nextjs/yarn-error.log*
+frontend-nextjs/pnpm-debug.log*
+
+# ==========================================
+# AI Service FastAPI (ai-service-fastapi/)
+# ==========================================
+ai-service-fastapi/.venv/
+ai-service-fastapi/venv/
+ai-service-fastapi/__pycache__/
+ai-service-fastapi/*.py[cod]
+ai-service-fastapi/*.class
+ai-service-fastapi/.pytest_cache/
+ai-service-fastapi/.ruff_cache/
+ai-service-fastapi/.env
+ai-service-fastapi/.env.*
+
+# ==========================================
+# Docker & Logs
+# ==========================================
+*.log
